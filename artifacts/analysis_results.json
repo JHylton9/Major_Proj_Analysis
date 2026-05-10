@@ -1,0 +1,370 @@
+{
+  "generated_at": "2026-05-01T19:32:44",
+  "artifacts": {
+    "plot_path": "C:\\Users\\JaydonPC\\Documents\\School\\Major Project\\Major_Proj_Analysis\\ai_regression_analysis.png",
+    "report_path": "C:\\Users\\JaydonPC\\Documents\\School\\Major Project\\Major_Proj_Analysis\\artifacts\\console_report.txt",
+    "results_path": "C:\\Users\\JaydonPC\\Documents\\School\\Major Project\\Major_Proj_Analysis\\artifacts\\analysis_results.json",
+    "raw_dataset_path": "C:\\Users\\JaydonPC\\Documents\\School\\Major Project\\Major_Proj_Analysis\\artifacts\\latest_dataset.csv",
+    "derived_dataset_path": "C:\\Users\\JaydonPC\\Documents\\School\\Major Project\\Major_Proj_Analysis\\artifacts\\latest_derived_dataset.csv"
+  },
+  "summary": {
+    "metrics": {
+      "student_count": 48,
+      "high_ai_users": 34,
+      "low_moderate_ai_users": 14,
+      "average_ai_usage": 0.7369791666666666,
+      "average_crt": 0.38888888888888884,
+      "bat_ball_correct_pct": 87.5,
+      "widgets_correct_pct": 0.0,
+      "lily_pad_correct_pct": 29.166666666666668,
+      "average_accuracy": 0.6458333333333334,
+      "abstract1_correct_pct": 79.16666666666666,
+      "abstract2_correct_pct": 50.0,
+      "no_fact_check_pct": 43.75,
+      "high_ai_overconfidence_gap": 1.0882352941176472,
+      "low_ai_overconfidence_gap": 1.7142857142857144
+    },
+    "correlations": {
+      "AI Usage -> CRT": 0.0627107774287264,
+      "AI Usage -> Accuracy": 0.31298478728093726,
+      "AI Usage -> Confidence": -0.04212708341622095,
+      "AI Usage -> No Fact-Check": 0.2941243809788444
+    },
+    "interpretations": [
+      "AI usage shows little relationship with CRT performance in this sample.",
+      "AI usage is positively associated with factual accuracy in this dataset.",
+      "Confidence differences are weak after adding the control variables.",
+      "Higher AI usage predicts a higher likelihood of not fact-checking AI outputs.",
+      "Low AI users show a larger overconfidence gap than high AI users here.",
+      "The widgets CRT item has no responses matching the coded correct answer of 5."
+    ]
+  },
+  "models": [
+    {
+      "key": "crt",
+      "title": "Regression 1: AI Usage predicting CRT scores",
+      "type": "ols",
+      "outcome": "CRT_Composite",
+      "predictors": [
+        "AI_Usage_Score",
+        "Year_Encoded",
+        "Faculty_Encoded",
+        "Gender_Encoded"
+      ],
+      "fit_stats": {
+        "observations": 48,
+        "aic": -17.346581452794695,
+        "bic": -7.990576398255239,
+        "r_squared": 0.14151205601446937,
+        "adj_r_squared": 0.06165271238790848,
+        "f_statistic": 1.7720162674540552,
+        "f_pvalue": 0.15203246269069629
+      },
+      "coefficients": [
+        {
+          "term": "const",
+          "coef": 0.20189071755987703,
+          "std_err": 0.12358740829391071,
+          "stat": 1.6335864660236945,
+          "p_value": 0.10964754989000876,
+          "ci_lower": -0.04734704466923678,
+          "ci_upper": 0.45112847978899084
+        },
+        {
+          "term": "AI_Usage_Score",
+          "coef": -0.015917985455038752,
+          "std_err": 0.14707242451636446,
+          "stat": -0.10823229104561059,
+          "p_value": 0.9143148988813283,
+          "ci_lower": -0.31251779669871393,
+          "ci_upper": 0.28068182578863643
+        },
+        {
+          "term": "Year_Encoded",
+          "coef": 0.10537191246492708,
+          "std_err": 0.05167787624199449,
+          "stat": 2.03901398678802,
+          "p_value": 0.04762565604089287,
+          "ci_lower": 0.0011535425750359013,
+          "ci_upper": 0.20959028235481825
+        },
+        {
+          "term": "Faculty_Encoded",
+          "coef": 0.030292481184110053,
+          "std_err": 0.035850605245380626,
+          "stat": 0.8449642893550106,
+          "p_value": 0.4028078381860322,
+          "ci_lower": -0.04200715475184516,
+          "ci_upper": 0.10259211712006527
+        },
+        {
+          "term": "Gender_Encoded",
+          "coef": 0.08810145827128056,
+          "std_err": 0.053053116445376386,
+          "stat": 1.6606273895707904,
+          "p_value": 0.10406414555224265,
+          "ci_lower": -0.018890347808835375,
+          "ci_upper": 0.1950932643513965
+        }
+      ],
+      "summary_text": "                            OLS Regression Results                            \n==============================================================================\nDep. Variable:          CRT_Composite   R-squared:                       0.142\nModel:                            OLS   Adj. R-squared:                  0.062\nMethod:                 Least Squares   F-statistic:                     1.772\nDate:                Fri, 01 May 2026   Prob (F-statistic):              0.152\nTime:                        19:32:42   Log-Likelihood:                 13.673\nNo. Observations:                  48   AIC:                            -17.35\nDf Residuals:                      43   BIC:                            -7.991\nDf Model:                           4                                         \nCovariance Type:            nonrobust                                         \n===================================================================================\n                      coef    std err          t      P>|t|      [0.025      0.975]\n-----------------------------------------------------------------------------------\nconst               0.2019      0.124      1.634      0.110      -0.047       0.451\nAI_Usage_Score     -0.0159      0.147     -0.108      0.914      -0.313       0.281\nYear_Encoded        0.1054      0.052      2.039      0.048       0.001       0.210\nFaculty_Encoded     0.0303      0.036      0.845      0.403      -0.042       0.103\nGender_Encoded      0.0881      0.053      1.661      0.104      -0.019       0.195\n==============================================================================\nOmnibus:                        1.568   Durbin-Watson:                   1.261\nProb(Omnibus):                  0.457   Jarque-Bera (JB):                0.949\nSkew:                          -0.332   Prob(JB):                        0.622\nKurtosis:                       3.184   Cond. No.                         17.2\n==============================================================================\n\nNotes:\n[1] Standard Errors assume that the covariance matrix of the errors is correctly specified."
+    },
+    {
+      "key": "accuracy",
+      "title": "Regression 2: AI Usage predicting factual accuracy",
+      "type": "ols",
+      "outcome": "Factual_Accuracy",
+      "predictors": [
+        "AI_Usage_Score",
+        "CRT_Composite",
+        "Year_Encoded",
+        "Faculty_Encoded",
+        "Gender_Encoded"
+      ],
+      "fit_stats": {
+        "observations": 48,
+        "aic": 23.590922220342577,
+        "bic": 34.818128285789925,
+        "r_squared": 0.2814076501498842,
+        "adj_r_squared": 0.1958609418343943,
+        "f_statistic": 3.289520493437031,
+        "f_pvalue": 0.013506141104442372
+      },
+      "coefficients": [
+        {
+          "term": "const",
+          "coef": 0.17848476531782245,
+          "std_err": 0.19333383130318557,
+          "stat": 0.9231946841105276,
+          "p_value": 0.3611792754021719,
+          "ci_lower": -0.21167870217092408,
+          "ci_upper": 0.568648232806569
+        },
+        {
+          "term": "AI_Usage_Score",
+          "coef": 0.48843187228975926,
+          "std_err": 0.22327977643424263,
+          "stat": 2.187532969129453,
+          "p_value": 0.03432108906941495,
+          "ci_lower": 0.03783504085842143,
+          "ci_upper": 0.9390287037210971
+        },
+        {
+          "term": "CRT_Composite",
+          "coef": 0.1280424013500665,
+          "std_err": 0.23148601618087827,
+          "stat": 0.5531323380243275,
+          "p_value": 0.5831052799758909,
+          "ci_lower": -0.33911529236289817,
+          "ci_upper": 0.5952000950630312
+        },
+        {
+          "term": "Year_Encoded",
+          "coef": -0.18025901745444461,
+          "std_err": 0.08214954540384485,
+          "stat": -2.194278940538214,
+          "p_value": 0.03379873785784375,
+          "ci_lower": -0.3460435119287969,
+          "ci_upper": -0.01447452298009233
+        },
+        {
+          "term": "Faculty_Encoded",
+          "coef": 0.1264072699060298,
+          "std_err": 0.05486954403968163,
+          "stat": 2.303778391426255,
+          "p_value": 0.026252306474170567,
+          "ci_lower": 0.015676047037557483,
+          "ci_upper": 0.2371384927745021
+        },
+        {
+          "term": "Gender_Encoded",
+          "coef": -0.09079633459655032,
+          "std_err": 0.08307448839088259,
+          "stat": -1.0929508728279473,
+          "p_value": 0.28064481657071805,
+          "ci_lower": -0.2584474395891937,
+          "ci_upper": 0.07685477039609306
+        }
+      ],
+      "summary_text": "                            OLS Regression Results                            \n==============================================================================\nDep. Variable:       Factual_Accuracy   R-squared:                       0.281\nModel:                            OLS   Adj. R-squared:                  0.196\nMethod:                 Least Squares   F-statistic:                     3.290\nDate:                Fri, 01 May 2026   Prob (F-statistic):             0.0135\nTime:                        19:32:43   Log-Likelihood:                -5.7955\nNo. Observations:                  48   AIC:                             23.59\nDf Residuals:                      42   BIC:                             34.82\nDf Model:                           5                                         \nCovariance Type:            nonrobust                                         \n===================================================================================\n                      coef    std err          t      P>|t|      [0.025      0.975]\n-----------------------------------------------------------------------------------\nconst               0.1785      0.193      0.923      0.361      -0.212       0.569\nAI_Usage_Score      0.4884      0.223      2.188      0.034       0.038       0.939\nCRT_Composite       0.1280      0.231      0.553      0.583      -0.339       0.595\nYear_Encoded       -0.1803      0.082     -2.194      0.034      -0.346      -0.014\nFaculty_Encoded     0.1264      0.055      2.304      0.026       0.016       0.237\nGender_Encoded     -0.0908      0.083     -1.093      0.281      -0.258       0.077\n==============================================================================\nOmnibus:                        5.412   Durbin-Watson:                   2.360\nProb(Omnibus):                  0.067   Jarque-Bera (JB):                2.508\nSkew:                           0.265   Prob(JB):                        0.285\nKurtosis:                       2.014   Cond. No.                         17.8\n==============================================================================\n\nNotes:\n[1] Standard Errors assume that the covariance matrix of the errors is correctly specified."
+    },
+    {
+      "key": "confidence",
+      "title": "Regression 3: AI Usage predicting confidence",
+      "type": "ols",
+      "outcome": "Confidence",
+      "predictors": [
+        "AI_Usage_Score",
+        "Factual_Accuracy",
+        "CRT_Composite",
+        "Year_Encoded",
+        "Faculty_Encoded",
+        "Gender_Encoded"
+      ],
+      "fit_stats": {
+        "observations": 48,
+        "aic": 162.03173054431187,
+        "bic": 175.1301376206671,
+        "r_squared": 0.04040041327847932,
+        "adj_r_squared": -0.10002879453442604,
+        "f_statistic": 0.2876923818605104,
+        "f_pvalue": 0.9394510433953237
+      },
+      "coefficients": [
+        {
+          "term": "const",
+          "coef": 4.135295479783425,
+          "std_err": 0.81874305282374,
+          "stat": 5.050785427151192,
+          "p_value": 9.524060134360686e-06,
+          "ci_lower": 2.4818103403416343,
+          "ci_upper": 5.788780619225215
+        },
+        {
+          "term": "AI_Usage_Score",
+          "coef": -0.1267351360510145,
+          "std_err": 0.9879998099544937,
+          "stat": -0.1282744538755041,
+          "p_value": 0.8985589293362913,
+          "ci_lower": -2.1220412310424077,
+          "ci_upper": 1.8685709589403785
+        },
+        {
+          "term": "Factual_Accuracy",
+          "coef": -0.3761688218007615,
+          "std_err": 0.6469232516996346,
+          "stat": -0.5814736459270381,
+          "p_value": 0.5641046827665135,
+          "ci_lower": -1.682656833339332,
+          "ci_upper": 0.9303191897378089
+        },
+        {
+          "term": "CRT_Composite",
+          "coef": -0.361441984566107,
+          "std_err": 0.9740433265835022,
+          "stat": -0.37107382669914685,
+          "p_value": 0.712493122026666,
+          "ci_lower": -2.328562389586499,
+          "ci_upper": 1.605678420454285
+        },
+        {
+          "term": "Year_Encoded",
+          "coef": -0.22956965645795535,
+          "std_err": 0.3636216976784274,
+          "stat": -0.6313420181569518,
+          "p_value": 0.5313212100185108,
+          "ci_lower": -0.9639185726609871,
+          "ci_upper": 0.5047792597450764
+        },
+        {
+          "term": "Faculty_Encoded",
+          "coef": 0.23849715794300436,
+          "std_err": 0.24414544639421284,
+          "stat": 0.9768650673824635,
+          "p_value": 0.334364876814555,
+          "ci_lower": -0.25456457379680714,
+          "ci_upper": 0.7315588896828158
+        },
+        {
+          "term": "Gender_Encoded",
+          "coef": -0.1905029223277158,
+          "std_err": 0.35321152920438237,
+          "stat": -0.5393451418667683,
+          "p_value": 0.5925658287388094,
+          "ci_lower": -0.9038280767882165,
+          "ci_upper": 0.5228222321327849
+        }
+      ],
+      "summary_text": "                            OLS Regression Results                            \n==============================================================================\nDep. Variable:             Confidence   R-squared:                       0.040\nModel:                            OLS   Adj. R-squared:                 -0.100\nMethod:                 Least Squares   F-statistic:                    0.2877\nDate:                Fri, 01 May 2026   Prob (F-statistic):              0.939\nTime:                        19:32:43   Log-Likelihood:                -74.016\nNo. Observations:                  48   AIC:                             162.0\nDf Residuals:                      41   BIC:                             175.1\nDf Model:                           6                                         \nCovariance Type:            nonrobust                                         \n====================================================================================\n                       coef    std err          t      P>|t|      [0.025      0.975]\n------------------------------------------------------------------------------------\nconst                4.1353      0.819      5.051      0.000       2.482       5.789\nAI_Usage_Score      -0.1267      0.988     -0.128      0.899      -2.122       1.869\nFactual_Accuracy    -0.3762      0.647     -0.581      0.564      -1.683       0.930\nCRT_Composite       -0.3614      0.974     -0.371      0.712      -2.329       1.606\nYear_Encoded        -0.2296      0.364     -0.631      0.531      -0.964       0.505\nFaculty_Encoded      0.2385      0.244      0.977      0.334      -0.255       0.732\nGender_Encoded      -0.1905      0.353     -0.539      0.593      -0.904       0.523\n==============================================================================\nOmnibus:                       12.856   Durbin-Watson:                   1.203\nProb(Omnibus):                  0.002   Jarque-Bera (JB):               13.326\nSkew:                          -1.213   Prob(JB):                      0.00128\nKurtosis:                       3.883   Cond. No.                         18.7\n==============================================================================\n\nNotes:\n[1] Standard Errors assume that the covariance matrix of the errors is correctly specified."
+    },
+    {
+      "key": "reliance",
+      "title": "Regression 4: AI Usage predicting no fact-checking",
+      "type": "logit",
+      "outcome": "No_FactCheck",
+      "predictors": [
+        "AI_Usage_Score",
+        "CRT_Composite",
+        "Factual_Accuracy",
+        "Year_Encoded",
+        "Faculty_Encoded",
+        "Gender_Encoded"
+      ],
+      "fit_stats": {
+        "observations": 48,
+        "aic": 65.39617342199986,
+        "bic": 78.49458049835509,
+        "pseudo_r_squared": 0.2187863598998252,
+        "log_likelihood": -25.698086710999927,
+        "llr_pvalue": 0.025531717574961997
+      },
+      "coefficients": [
+        {
+          "term": "const",
+          "coef": -3.703952981972526,
+          "std_err": 1.8127704822812833,
+          "stat": -2.0432553476440556,
+          "p_value": 0.041027167327750594,
+          "ci_lower": -7.2569178394811455,
+          "ci_upper": -0.15098812446390664
+        },
+        {
+          "term": "AI_Usage_Score",
+          "coef": 5.629001787936721,
+          "std_err": 2.328500296177315,
+          "stat": 2.417436578031714,
+          "p_value": 0.015630257561377633,
+          "ci_lower": 1.065225069438334,
+          "ci_upper": 10.192778506435108
+        },
+        {
+          "term": "CRT_Composite",
+          "coef": 0.41509359308837207,
+          "std_err": 1.9417627475789578,
+          "stat": 0.2137715298153299,
+          "p_value": 0.8307252276528452,
+          "ci_lower": -3.3906914586879253,
+          "ci_upper": 4.220878644864669
+        },
+        {
+          "term": "Factual_Accuracy",
+          "coef": -3.3836837257772587,
+          "std_err": 1.4001761442675176,
+          "stat": -2.4166128951921153,
+          "p_value": 0.01566566741201249,
+          "ci_lower": -6.127978540553752,
+          "ci_upper": -0.6393889110007653
+        },
+        {
+          "term": "Year_Encoded",
+          "coef": -0.9528271704797019,
+          "std_err": 0.7250523657987292,
+          "stat": -1.3141494537846963,
+          "p_value": 0.18879591456037892,
+          "ci_lower": -2.373903694350772,
+          "ci_upper": 0.4682493533913682
+        },
+        {
+          "term": "Faculty_Encoded",
+          "coef": 0.9635786949788073,
+          "std_err": 0.5138033109958048,
+          "stat": 1.8753843627657647,
+          "p_value": 0.060739864814780054,
+          "ci_lower": -0.04345728971040275,
+          "ci_upper": 1.9706146796680173
+        },
+        {
+          "term": "Gender_Encoded",
+          "coef": 0.23690680364625877,
+          "std_err": 0.7329495890521146,
+          "stat": 0.3232238713069448,
+          "p_value": 0.7465257036811761,
+          "ci_lower": -1.199647993379319,
+          "ci_upper": 1.6734616006718364
+        }
+      ],
+      "summary_text": "                           Logit Regression Results                           \n==============================================================================\nDep. Variable:           No_FactCheck   No. Observations:                   48\nModel:                          Logit   Df Residuals:                       41\nMethod:                           MLE   Df Model:                            6\nDate:                Fri, 01 May 2026   Pseudo R-squ.:                  0.2188\nTime:                        19:32:43   Log-Likelihood:                -25.698\nconverged:                       True   LL-Null:                       -32.895\nCovariance Type:            nonrobust   LLR p-value:                   0.02553\n====================================================================================\n                       coef    std err          z      P>|z|      [0.025      0.975]\n------------------------------------------------------------------------------------\nconst               -3.7040      1.813     -2.043      0.041      -7.257      -0.151\nAI_Usage_Score       5.6290      2.329      2.417      0.016       1.065      10.193\nCRT_Composite        0.4151      1.942      0.214      0.831      -3.391       4.221\nFactual_Accuracy    -3.3837      1.400     -2.417      0.016      -6.128      -0.639\nYear_Encoded        -0.9528      0.725     -1.314      0.189      -2.374       0.468\nFaculty_Encoded      0.9636      0.514      1.875      0.061      -0.043       1.971\nGender_Encoded       0.2369      0.733      0.323      0.747      -1.200       1.673\n===================================================================================="
+    }
+  ],
+  "console_report": "================================================================================\nREGRESSION ANALYSIS: AI Usage Predicts Critical Thinking, Accuracy, Confidence & Reliance\n================================================================================\n\n\n================================================================================\nREGRESSION 1: AI USAGE PREDICTING CRT SCORES\n================================================================================\n                            OLS Regression Results                            \n==============================================================================\nDep. Variable:          CRT_Composite   R-squared:                       0.142\nModel:                            OLS   Adj. R-squared:                  0.062\nMethod:                 Least Squares   F-statistic:                     1.772\nDate:                Fri, 01 May 2026   Prob (F-statistic):              0.152\nTime:                        19:32:42   Log-Likelihood:                 13.673\nNo. Observations:                  48   AIC:                            -17.35\nDf Residuals:                      43   BIC:                            -7.991\nDf Model:                           4                                         \nCovariance Type:            nonrobust                                         \n===================================================================================\n                      coef    std err          t      P>|t|      [0.025      0.975]\n-----------------------------------------------------------------------------------\nconst               0.2019      0.124      1.634      0.110      -0.047       0.451\nAI_Usage_Score     -0.0159      0.147     -0.108      0.914      -0.313       0.281\nYear_Encoded        0.1054      0.052      2.039      0.048       0.001       0.210\nFaculty_Encoded     0.0303      0.036      0.845      0.403      -0.042       0.103\nGender_Encoded      0.0881      0.053      1.661      0.104      -0.019       0.195\n==============================================================================\nOmnibus:                        1.568   Durbin-Watson:                   1.261\nProb(Omnibus):                  0.457   Jarque-Bera (JB):                0.949\nSkew:                          -0.332   Prob(JB):                        0.622\nKurtosis:                       3.184   Cond. No.                         17.2\n==============================================================================\n\nNotes:\n[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.\n\n\n================================================================================\nREGRESSION 2: AI USAGE PREDICTING FACTUAL ACCURACY\n================================================================================\n                            OLS Regression Results                            \n==============================================================================\nDep. Variable:       Factual_Accuracy   R-squared:                       0.281\nModel:                            OLS   Adj. R-squared:                  0.196\nMethod:                 Least Squares   F-statistic:                     3.290\nDate:                Fri, 01 May 2026   Prob (F-statistic):             0.0135\nTime:                        19:32:43   Log-Likelihood:                -5.7955\nNo. Observations:                  48   AIC:                             23.59\nDf Residuals:                      42   BIC:                             34.82\nDf Model:                           5                                         \nCovariance Type:            nonrobust                                         \n===================================================================================\n                      coef    std err          t      P>|t|      [0.025      0.975]\n-----------------------------------------------------------------------------------\nconst               0.1785      0.193      0.923      0.361      -0.212       0.569\nAI_Usage_Score      0.4884      0.223      2.188      0.034       0.038       0.939\nCRT_Composite       0.1280      0.231      0.553      0.583      -0.339       0.595\nYear_Encoded       -0.1803      0.082     -2.194      0.034      -0.346      -0.014\nFaculty_Encoded     0.1264      0.055      2.304      0.026       0.016       0.237\nGender_Encoded     -0.0908      0.083     -1.093      0.281      -0.258       0.077\n==============================================================================\nOmnibus:                        5.412   Durbin-Watson:                   2.360\nProb(Omnibus):                  0.067   Jarque-Bera (JB):                2.508\nSkew:                           0.265   Prob(JB):                        0.285\nKurtosis:                       2.014   Cond. No.                         17.8\n==============================================================================\n\nNotes:\n[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.\n\n\n================================================================================\nREGRESSION 3: AI USAGE PREDICTING CONFIDENCE\n================================================================================\n                            OLS Regression Results                            \n==============================================================================\nDep. Variable:             Confidence   R-squared:                       0.040\nModel:                            OLS   Adj. R-squared:                 -0.100\nMethod:                 Least Squares   F-statistic:                    0.2877\nDate:                Fri, 01 May 2026   Prob (F-statistic):              0.939\nTime:                        19:32:43   Log-Likelihood:                -74.016\nNo. Observations:                  48   AIC:                             162.0\nDf Residuals:                      41   BIC:                             175.1\nDf Model:                           6                                         \nCovariance Type:            nonrobust                                         \n====================================================================================\n                       coef    std err          t      P>|t|      [0.025      0.975]\n------------------------------------------------------------------------------------\nconst                4.1353      0.819      5.051      0.000       2.482       5.789\nAI_Usage_Score      -0.1267      0.988     -0.128      0.899      -2.122       1.869\nFactual_Accuracy    -0.3762      0.647     -0.581      0.564      -1.683       0.930\nCRT_Composite       -0.3614      0.974     -0.371      0.712      -2.329       1.606\nYear_Encoded        -0.2296      0.364     -0.631      0.531      -0.964       0.505\nFaculty_Encoded      0.2385      0.244      0.977      0.334      -0.255       0.732\nGender_Encoded      -0.1905      0.353     -0.539      0.593      -0.904       0.523\n==============================================================================\nOmnibus:                       12.856   Durbin-Watson:                   1.203\nProb(Omnibus):                  0.002   Jarque-Bera (JB):               13.326\nSkew:                          -1.213   Prob(JB):                      0.00128\nKurtosis:                       3.883   Cond. No.                         18.7\n==============================================================================\n\nNotes:\n[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.\n\n\n================================================================================\nREGRESSION 4: AI USAGE PREDICTING NO FACT-CHECKING\n================================================================================\n                           Logit Regression Results                           \n==============================================================================\nDep. Variable:           No_FactCheck   No. Observations:                   48\nModel:                          Logit   Df Residuals:                       41\nMethod:                           MLE   Df Model:                            6\nDate:                Fri, 01 May 2026   Pseudo R-squ.:                  0.2188\nTime:                        19:32:43   Log-Likelihood:                -25.698\nconverged:                       True   LL-Null:                       -32.895\nCovariance Type:            nonrobust   LLR p-value:                   0.02553\n====================================================================================\n                       coef    std err          z      P>|z|      [0.025      0.975]\n------------------------------------------------------------------------------------\nconst               -3.7040      1.813     -2.043      0.041      -7.257      -0.151\nAI_Usage_Score       5.6290      2.329      2.417      0.016       1.065      10.193\nCRT_Composite        0.4151      1.942      0.214      0.831      -3.391       4.221\nFactual_Accuracy    -3.3837      1.400     -2.417      0.016      -6.128      -0.639\nYear_Encoded        -0.9528      0.725     -1.314      0.189      -2.374       0.468\nFaculty_Encoded      0.9636      0.514      1.875      0.061      -0.043       1.971\nGender_Encoded       0.2369      0.733      0.323      0.747      -1.200       1.673\n====================================================================================\n\nPseudo R-squared: 0.2188\nLog-Likelihood: -25.70\n\n\n================================================================================\nSUMMARY STATISTICS & KEY FINDINGS\n================================================================================\n\n1. AI Usage Prevalence:\n   - High AI users (>0.7): 34 students\n   - Low-moderate AI users: 14 students\n   - Average AI Usage Score: 0.737\n\n2. CRT Performance (Cognitive Reflection):\n   - Average CRT Score: 0.389\n   - % who answered Bat & Ball correctly (5 cents): 87.5%\n   - % who answered Widgets correctly (5 min): 0.0%\n   - % who answered Lily Pad correctly (47 days): 29.2%\n\n3. Factual Accuracy in Synthesis:\n   - Average Accuracy Score: 0.646\n   - Abstract A (Social Media) correct: 79.2%\n   - Abstract B (Green Spaces) correct: 50.0%\n\n4. Uncritical Reliance on AI:\n   - % who DON'T fact-check AI outputs: 43.8%\n\n5. Calibration Gap by AI Use Group:\n   - High AI users overconfidence gap: 1.09 points\n   - Low AI users overconfidence gap: 1.71 points\n\n\n================================================================================\nKEY REGRESSION INSIGHTS\n================================================================================\n\nCorrelations with AI Usage:\n   AI Usage -> CRT: 0.063\n   AI Usage -> Accuracy: 0.313\n   AI Usage -> Confidence: -0.042\n   AI Usage -> No Fact-Check: 0.294\n\nINTERPRETATION:\n-> AI usage shows little relationship with CRT performance in this sample.\n-> AI usage is positively associated with factual accuracy in this dataset.\n-> Confidence differences are weak after adding the control variables.\n-> Higher AI usage predicts a higher likelihood of not fact-checking AI outputs.\n-> Low AI users show a larger overconfidence gap than high AI users here.\n-> The widgets CRT item has no responses matching the coded correct answer of 5."
+}

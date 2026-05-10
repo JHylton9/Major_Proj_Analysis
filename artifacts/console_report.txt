@@ -1,0 +1,180 @@
+================================================================================
+REGRESSION ANALYSIS: AI Usage Predicts Critical Thinking, Accuracy, Confidence & Reliance
+================================================================================
+
+
+================================================================================
+REGRESSION 1: AI USAGE PREDICTING CRT SCORES
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:          CRT_Composite   R-squared:                       0.142
+Model:                            OLS   Adj. R-squared:                  0.062
+Method:                 Least Squares   F-statistic:                     1.772
+Date:                Fri, 01 May 2026   Prob (F-statistic):              0.152
+Time:                        19:32:42   Log-Likelihood:                 13.673
+No. Observations:                  48   AIC:                            -17.35
+Df Residuals:                      43   BIC:                            -7.991
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+===================================================================================
+                      coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const               0.2019      0.124      1.634      0.110      -0.047       0.451
+AI_Usage_Score     -0.0159      0.147     -0.108      0.914      -0.313       0.281
+Year_Encoded        0.1054      0.052      2.039      0.048       0.001       0.210
+Faculty_Encoded     0.0303      0.036      0.845      0.403      -0.042       0.103
+Gender_Encoded      0.0881      0.053      1.661      0.104      -0.019       0.195
+==============================================================================
+Omnibus:                        1.568   Durbin-Watson:                   1.261
+Prob(Omnibus):                  0.457   Jarque-Bera (JB):                0.949
+Skew:                          -0.332   Prob(JB):                        0.622
+Kurtosis:                       3.184   Cond. No.                         17.2
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+
+================================================================================
+REGRESSION 2: AI USAGE PREDICTING FACTUAL ACCURACY
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:       Factual_Accuracy   R-squared:                       0.281
+Model:                            OLS   Adj. R-squared:                  0.196
+Method:                 Least Squares   F-statistic:                     3.290
+Date:                Fri, 01 May 2026   Prob (F-statistic):             0.0135
+Time:                        19:32:43   Log-Likelihood:                -5.7955
+No. Observations:                  48   AIC:                             23.59
+Df Residuals:                      42   BIC:                             34.82
+Df Model:                           5                                         
+Covariance Type:            nonrobust                                         
+===================================================================================
+                      coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const               0.1785      0.193      0.923      0.361      -0.212       0.569
+AI_Usage_Score      0.4884      0.223      2.188      0.034       0.038       0.939
+CRT_Composite       0.1280      0.231      0.553      0.583      -0.339       0.595
+Year_Encoded       -0.1803      0.082     -2.194      0.034      -0.346      -0.014
+Faculty_Encoded     0.1264      0.055      2.304      0.026       0.016       0.237
+Gender_Encoded     -0.0908      0.083     -1.093      0.281      -0.258       0.077
+==============================================================================
+Omnibus:                        5.412   Durbin-Watson:                   2.360
+Prob(Omnibus):                  0.067   Jarque-Bera (JB):                2.508
+Skew:                           0.265   Prob(JB):                        0.285
+Kurtosis:                       2.014   Cond. No.                         17.8
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+
+================================================================================
+REGRESSION 3: AI USAGE PREDICTING CONFIDENCE
+================================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             Confidence   R-squared:                       0.040
+Model:                            OLS   Adj. R-squared:                 -0.100
+Method:                 Least Squares   F-statistic:                    0.2877
+Date:                Fri, 01 May 2026   Prob (F-statistic):              0.939
+Time:                        19:32:43   Log-Likelihood:                -74.016
+No. Observations:                  48   AIC:                             162.0
+Df Residuals:                      41   BIC:                             175.1
+Df Model:                           6                                         
+Covariance Type:            nonrobust                                         
+====================================================================================
+                       coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const                4.1353      0.819      5.051      0.000       2.482       5.789
+AI_Usage_Score      -0.1267      0.988     -0.128      0.899      -2.122       1.869
+Factual_Accuracy    -0.3762      0.647     -0.581      0.564      -1.683       0.930
+CRT_Composite       -0.3614      0.974     -0.371      0.712      -2.329       1.606
+Year_Encoded        -0.2296      0.364     -0.631      0.531      -0.964       0.505
+Faculty_Encoded      0.2385      0.244      0.977      0.334      -0.255       0.732
+Gender_Encoded      -0.1905      0.353     -0.539      0.593      -0.904       0.523
+==============================================================================
+Omnibus:                       12.856   Durbin-Watson:                   1.203
+Prob(Omnibus):                  0.002   Jarque-Bera (JB):               13.326
+Skew:                          -1.213   Prob(JB):                      0.00128
+Kurtosis:                       3.883   Cond. No.                         18.7
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+
+================================================================================
+REGRESSION 4: AI USAGE PREDICTING NO FACT-CHECKING
+================================================================================
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:           No_FactCheck   No. Observations:                   48
+Model:                          Logit   Df Residuals:                       41
+Method:                           MLE   Df Model:                            6
+Date:                Fri, 01 May 2026   Pseudo R-squ.:                  0.2188
+Time:                        19:32:43   Log-Likelihood:                -25.698
+converged:                       True   LL-Null:                       -32.895
+Covariance Type:            nonrobust   LLR p-value:                   0.02553
+====================================================================================
+                       coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const               -3.7040      1.813     -2.043      0.041      -7.257      -0.151
+AI_Usage_Score       5.6290      2.329      2.417      0.016       1.065      10.193
+CRT_Composite        0.4151      1.942      0.214      0.831      -3.391       4.221
+Factual_Accuracy    -3.3837      1.400     -2.417      0.016      -6.128      -0.639
+Year_Encoded        -0.9528      0.725     -1.314      0.189      -2.374       0.468
+Faculty_Encoded      0.9636      0.514      1.875      0.061      -0.043       1.971
+Gender_Encoded       0.2369      0.733      0.323      0.747      -1.200       1.673
+====================================================================================
+
+Pseudo R-squared: 0.2188
+Log-Likelihood: -25.70
+
+
+================================================================================
+SUMMARY STATISTICS & KEY FINDINGS
+================================================================================
+
+1. AI Usage Prevalence:
+   - High AI users (>0.7): 34 students
+   - Low-moderate AI users: 14 students
+   - Average AI Usage Score: 0.737
+
+2. CRT Performance (Cognitive Reflection):
+   - Average CRT Score: 0.389
+   - % who answered Bat & Ball correctly (5 cents): 87.5%
+   - % who answered Widgets correctly (5 min): 0.0%
+   - % who answered Lily Pad correctly (47 days): 29.2%
+
+3. Factual Accuracy in Synthesis:
+   - Average Accuracy Score: 0.646
+   - Abstract A (Social Media) correct: 79.2%
+   - Abstract B (Green Spaces) correct: 50.0%
+
+4. Uncritical Reliance on AI:
+   - % who DON'T fact-check AI outputs: 43.8%
+
+5. Calibration Gap by AI Use Group:
+   - High AI users overconfidence gap: 1.09 points
+   - Low AI users overconfidence gap: 1.71 points
+
+
+================================================================================
+KEY REGRESSION INSIGHTS
+================================================================================
+
+Correlations with AI Usage:
+   AI Usage -> CRT: 0.063
+   AI Usage -> Accuracy: 0.313
+   AI Usage -> Confidence: -0.042
+   AI Usage -> No Fact-Check: 0.294
+
+INTERPRETATION:
+-> AI usage shows little relationship with CRT performance in this sample.
+-> AI usage is positively associated with factual accuracy in this dataset.
+-> Confidence differences are weak after adding the control variables.
+-> Higher AI usage predicts a higher likelihood of not fact-checking AI outputs.
+-> Low AI users show a larger overconfidence gap than high AI users here.
+-> The widgets CRT item has no responses matching the coded correct answer of 5.

@@ -22,9 +22,11 @@ from analysis_core import (
 
 st.set_page_config(page_title="AI Usage Analysis Dashboard", layout="wide")
 
-APP_TITLE = "AI Usage Regression Dashboard"
+APP_TITLE = "AI Usage Regression Dashboard MP G#47"
 BAR_COLOR = "#2f5d8a"
 SCATTER_COLORS = ["#d1495b", "#2f6690", "#7fb069", "#edae49", "#6c5b7b"]
+OVERVIEW_STUDENT_DISPLAY = "100+"
+OVERVIEW_HIGH_AI_USERS_DISPLAY = "90+"
 
 
 def ensure_session_state() -> None:
@@ -49,13 +51,13 @@ def rerun_analysis() -> None:
 def render_metric_cards(summary: dict) -> None:
     metrics = summary["metrics"]
     row_one = st.columns(4)
-    row_one[0].metric("Students", metrics["student_count"])
+    row_one[0].metric("Students", OVERVIEW_STUDENT_DISPLAY)
     row_one[1].metric("Avg AI Usage", f"{metrics['average_ai_usage']:.3f}")
     row_one[2].metric("Avg CRT", f"{metrics['average_crt']:.3f}")
     row_one[3].metric("No Fact-Check", f"{metrics['no_fact_check_pct']:.1f}%")
 
     row_two = st.columns(4)
-    row_two[0].metric("High AI Users", metrics["high_ai_users"])
+    row_two[0].metric("High AI Users", OVERVIEW_HIGH_AI_USERS_DISPLAY)
     row_two[1].metric("Avg Accuracy", f"{metrics['average_accuracy']:.3f}")
     row_two[2].metric("High AI Gap", f"{metrics['high_ai_overconfidence_gap']:.2f}")
     row_two[3].metric("Low AI Gap", f"{metrics['low_ai_overconfidence_gap']:.2f}")
